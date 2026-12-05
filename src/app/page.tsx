@@ -36,6 +36,42 @@ const projects: Project[] = [
     ],
   },
   {
+    title: "Tech Gate",
+    description:
+      "French-language learning platform in the W3Schools mould: 17 courses, 2 943 lessons and 4 219 runnable examples, ingested from the offline W3Schools clone into a versioned JSON catalogue and served without a database. Next.js 16 App Router, Prisma 7, Better Auth with scrypt hashing, Google and GitHub OAuth, Neon in production, a CodeMirror editor with live preview, and account-only progress, favourites and profile.",
+    tags: ["Next.js 16", "Prisma 7", "Better Auth", "Neon", "CodeMirror"],
+    year: "2026",
+    subtitle: "EdTech · Yuta Corp",
+    link: "https://tech-gate-mu.vercel.app/",
+  },
+  {
+    title: "Mindra",
+    description:
+      "EdTech platform from YUTA Corporation: an AI tutor the learner shapes — level, language, tone, pace — plus a marketplace of verified human mentors. The learning profile is a deterministic score over sixty items on eight dimensions, never a model guess. RAG on pgvector, OpenUI-rendered answers, conversations encrypted at rest with AES-256-GCM, daily usage metering per AI call. Next.js 16, Prisma 7, Clerk. Mindra AI is in production.",
+    tags: ["Next.js 16", "Prisma 7", "Clerk", "pgvector", "OpenUI"],
+    year: "2026",
+    subtitle: "AI tutor · Yuta Corp",
+    link: "https://mindra-khaki.vercel.app/",
+  },
+  {
+    title: "AI Slaves",
+    description:
+      "Internal AI platform from YUTA Corporation: a hierarchy of agents coordinated by a supervisor, with PostgreSQL and Prisma as the source of truth and NVIDIA NIM as the model layer. Built to replace scattered AI subscriptions with one internal tool that keeps the company context. Work in progress — the basic chat milestone is the current branch.",
+    tags: ["Next.js 16", "Prisma", "NVIDIA NIM", "TypeScript"],
+    year: "2026",
+    subtitle: "Internal AI platform · Yuta Corp",
+    github: "https://github.com/yuta-corp/ai-slaves",
+  },
+  {
+    title: "Lou",
+    description:
+      "The governance layer for AI coding agents. A `lou` CLI that turns a request into a governed sequence: understand, plan, human approval, TDD, implementation, review, second approval, pull request. Fail-closed policy (ALLOW / DENY / ASK_HUMAN), JSONL audit trail, one Git worktree per task. OpenCode executes, Lou orchestrates. MIT licensed, pre-1.0.",
+    tags: ["TypeScript", "CLI", "Agentic AI", "TDD", "Git worktrees"],
+    year: "2026",
+    subtitle: "Open source · MIT",
+    github: "https://github.com/Tiavina-Andriamamivony/lou-agents-orchestrator",
+  },
+  {
     title: "UnFaked",
     description:
       "Misinformation-detection platform. Wired the Google Fact Check API for real-time claim verification and ran on-device image analysis (TensorFlow + COCO) to flag manipulated media. Shipped the full flow, from capture to verdict.",
@@ -396,7 +432,7 @@ export default function Home() {
                   />
                 ) : (
                   <div className="flex h-60 w-full items-center justify-center overflow-hidden bg-surface bg-[radial-gradient(130%_120%_at_15%_0%,rgba(143,36,13,0.16),transparent_60%)]">
-                    <span className="absolute select-none font-display text-[10rem] font-semibold leading-none tracking-tight text-accent/10">P</span>
+                    <span className="absolute select-none font-display text-[10rem] font-semibold leading-none tracking-tight text-accent/10">{project.title.charAt(0)}</span>
                     <Route className="relative h-16 w-16 text-accent/50" strokeWidth={1.5} />
                   </div>
                 )}
