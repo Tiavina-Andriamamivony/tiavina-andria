@@ -42,3 +42,4 @@ next-env.d.ts
 
 # Kombai tool artifacts
 .kombai/
+pnpm-lock.yaml
