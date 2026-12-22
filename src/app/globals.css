@@ -108,7 +108,18 @@
   --muted-foreground: rgba(235, 237, 239, 0.72);
   --border: rgba(235, 237, 239, 0.28);
   --surface: rgba(235, 237, 239, 0.06);
+  --surface-hover: rgba(235, 237, 239, 0.12);
+  --accent-soft: rgba(235, 237, 239, 0.12);
+  --tag-bg: rgba(235, 237, 239, 0.1);
+  --tag-text: #ebedef;
   color: var(--foreground);
+}
+.section-red .tag-pill:hover {
+  color: #ffffff;
+  border-color: rgba(235, 237, 239, 0.65);
+}
+.section-red .mono-label {
+  color: rgba(235, 237, 239, 0.72);
 }
 
 /* Tilted framed photo — straightens on hover */

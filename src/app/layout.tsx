@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Tiavintsoa Andriamamivony — Backend & Full-Stack Engineer",
+  title: "Tiavintsoa Andriamamivony / Backend, full-stack and agentic engineer",
   description:
-    "Backend and full-stack engineer in Madagascar. Founder of Yuta Corp and creator of Predicta, a real-time traffic platform for Antananarivo. Ships production payment infrastructure in Java/Spring Boot. Best team in Madagascar — picoCTF 2026 (CMU Africa).",
+    "Backend and full-stack engineer in Antananarivo, Madagascar. Founder of Yuta Corp and builder of Predicta, LAZA and Mindra. Java, Spring Boot, Next.js and AI coding agents under tests, policy and review.",
 };
 
 export default function RootLayout({

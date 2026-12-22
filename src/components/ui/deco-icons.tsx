@@ -38,16 +38,16 @@ export function StarSmiley({ className }: IconProps) {
       <circle cx="12" cy="12" r="10" />
       <path
         d="M8 8.4l.7 1.5 1.5.7-1.5.7L8 12.8l-.7-1.5-1.5-.7 1.5-.7z"
-        fill="var(--accent)"
+        fill="var(--background)"
       />
       <path
         d="M16 8.4l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z"
-        fill="var(--accent)"
+        fill="var(--background)"
       />
       <path
         d="M7.5 14.5a5 5 0 0 0 9 0"
         fill="none"
-        stroke="var(--accent)"
+        stroke="var(--background)"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
