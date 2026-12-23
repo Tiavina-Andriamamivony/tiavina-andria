@@ -11,7 +11,9 @@ import {
   ExternalLink,
   Menu,
   X,
+  ChevronDown,
 } from "lucide-react";
+import { RetroGrid } from "@/components/ui/retro-grid";
 import { KineticText } from "@/components/ui/kinetic-text";
 import { Marquee } from "@/components/ui/marquee";
 import {
@@ -319,6 +321,14 @@ const education = [
   },
 ];
 
+const books = [
+  { title: "Inferno", author: "Dan Brown", cover: "/books/inferno.jpg" },
+  { title: "Anges et démons", author: "Dan Brown", cover: "/books/anges-et-demons.jpg" },
+  { title: "La proie des ombres", author: "John Connolly", cover: "/books/la-proie-des-ombres.jpg" },
+  { title: "L'Ange noir", author: "John Connolly", cover: "/books/lange-noir.jpg" },
+  { title: "Sous l'emprise des ombres", author: "John Connolly", cover: "/books/sous-lemprise-des-ombres.jpg" },
+];
+
 const navLinks = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
@@ -447,91 +457,80 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section className="relative flex min-h-screen flex-col overflow-hidden px-6 pb-10 pt-28">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex select-none items-center justify-center whitespace-nowrap font-serif text-[24vw] font-medium leading-none tracking-tight text-accent/[0.06]"
-        >
-          TIAVINA
-        </span>
+      <section className="hero-vignette dotgrid relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24">
+        <RetroGrid
+          className="!absolute inset-0 z-0 [mask-image:linear-gradient(to_top,black_10%,transparent_75%)]"
+          angle={72}
+          cellSize={52}
+          opacity={0.5}
+          darkLineColor="#8f240d"
+          lightLineColor="#8f240d"
+        />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          <span>Backend and full-stack engineer</span>
-          <span className="hidden sm:inline">Agentic development</span>
-        </div>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center py-10 text-center">
-          <div className="animate-fade-up relative mb-8">
-            <span className="script absolute -left-32 -top-4 hidden -rotate-6 text-2xl text-accent lg:block">
-              hey, I build things
-            </span>
-            <div className="relative h-60 w-48 overflow-hidden border border-accent/30 bg-surface shadow-[10px_10px_0_var(--accent)] sm:h-72 sm:w-56">
-              <Image
-                src="/titi.png"
-                alt="Tiavintsoa Andriamamivony"
-                fill
-                priority
-                sizes="(max-width: 640px) 192px, 224px"
-                className="object-cover"
-              />
-            </div>
-            <span className="script absolute -bottom-4 -right-32 hidden rotate-3 text-2xl text-accent lg:block">
-              Antananarivo
+        <div className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
+          <div className="animate-fade-up mb-8 flex items-center gap-3 rounded-full border border-border bg-surface/60 px-4 py-1.5 backdrop-blur" style={{ animationDelay: "0s" }}>
+            <Image src="/tava.png" alt="Tiavintsoa Andriamamivony" width={28} height={28} className="h-7 w-7 rounded-full object-cover" priority />
+            <span className="font-mono text-xs tracking-wide text-muted-foreground">
+              Antananarivo, Madagascar / available for work
             </span>
           </div>
 
-          <p className="animate-fade-up mono-label mb-4" style={{ animationDelay: "0.08s" }}>
-            Software engineer / founder, Yuta Corp
+          <div className="animate-fade-up mb-8" style={{ animationDelay: "0.08s" }}>
+            <Image
+              src="/titi.png"
+              alt="Tiavintsoa Andriamamivony"
+              width={200}
+              height={200}
+              className="mx-auto h-44 w-44 rounded-2xl object-cover shadow-lg ring-2 ring-accent/10 sm:h-52 sm:w-52"
+              priority
+            />
+          </div>
+
+          <p className="animate-fade-up mono-label mb-6" style={{ animationDelay: "0.1s" }}>
+            Backend engineer / full-stack / AI integration
           </p>
 
           <KineticText
             as="h1"
             text="Tiavintsoa"
-            className="animate-fade-up justify-center font-serif text-6xl font-medium leading-[0.95] tracking-tight sm:text-8xl"
-            style={{ animationDelay: "0.16s" }}
+            className="animate-fade-up justify-center text-6xl font-display font-medium leading-[0.92] tracking-tight sm:text-8xl"
+            style={{ animationDelay: "0.18s" }}
           />
-          <p
-            className="animate-fade-up -mt-1 font-serif text-[2.5rem] italic leading-[0.95] text-accent sm:text-7xl"
-            style={{ animationDelay: "0.22s" }}
-          >
+          <h1 className="animate-fade-up -mt-1 font-serif text-[2.7rem] italic leading-none text-muted-foreground sm:text-8xl" style={{ animationDelay: "0.24s" }}>
             Andriamamivony
-          </p>
-        </div>
+          </h1>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="animate-fade-up mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "0.4s" }}>
             I build production software from database to interface in Java, TypeScript and Next.js. I run coding agents every day with tests, policy and review gates, and I build the tools that keep each run auditable.
           </p>
 
-          <div className="flex flex-col items-start gap-3 sm:items-end">
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="mailto:tiavina.andriamamivony.pro@gmail.com"
-                className="inline-flex h-11 items-center gap-2 rounded-md bg-accent px-5 text-sm font-medium text-background transition-transform hover:scale-[1.03]"
-              >
-                <Mail className="h-4 w-4" />
-                Email me
-              </a>
-              <a
-                href="#work"
-                className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-5 text-sm font-medium transition-colors hover:border-accent/40 hover:text-accent"
-              >
-                Selected work
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-            <a
-              href="/madagascar-best-team.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground transition-colors hover:text-accent"
-            >
+          <div className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "0.5s" }}>
+            <a href="/madagascar-best-team.pdf" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent-soft px-4 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent/15">
               <Trophy className="h-3.5 w-3.5" />
               Best team in Madagascar, picoCTF 2026
-              <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <span className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 px-4 py-1.5 font-mono text-xs text-muted-foreground">
+              <Trophy className="h-3.5 w-3.5" />
+              2nd place at two hackathons
+            </span>
+          </div>
+
+          <div className="animate-fade-up mt-9 flex items-center gap-4" style={{ animationDelay: "0.6s" }}>
+            <a href="mailto:tiavina.andriamamivony.pro@gmail.com" className="inline-flex h-11 items-center gap-2 rounded-md bg-accent px-6 text-sm font-medium text-background transition-transform hover:scale-[1.03]">
+              <Mail className="h-4 w-4" />
+              Get in touch
+            </a>
+            <a href="#work" className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-6 text-sm font-medium transition-colors hover:border-accent/40 hover:text-accent">
+              See the work
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
+
+        <a href="#work" className="absolute bottom-8 z-10 animate-bounce text-muted-foreground/60" aria-label="Scroll to selected work">
+          <ChevronDown className="h-5 w-5" />
+        </a>
       </section>
 
       {/* Ticker */}
@@ -1008,35 +1007,39 @@ export default function Home() {
             </div>
 
             <div className="rounded-2xl border border-border bg-surface p-8 lg:col-span-2">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-accent">Culture and stories</p>
-              <h3 className="mb-6 font-serif text-3xl">What I read and watch</h3>
-              <p className="mb-8 max-w-2xl text-sm leading-[1.85] text-muted-foreground">
-                Anime, manga, games and books. I return to stories about people who keep working toward a goal after the first attempt fails.
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-accent">Reading and chess</p>
+                  <h3 className="font-serif text-3xl">Books on my shelf</h3>
+                </div>
+                <p className="script -rotate-2 text-2xl text-accent">and chess</p>
+              </div>
+              <p className="mb-8 mt-4 max-w-2xl text-sm leading-[1.85] text-muted-foreground">
+                I read a lot, mostly thrillers, and I play chess. These are the books on my shelf right now.
               </p>
-              <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
-                <div className="bg-surface p-5">
-                  <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Anime</p>
-                  <ul className="space-y-2 text-sm">
-                    <li>Vinland Saga</li>
-                    <li>Tokyo Ghoul</li>
-                    <li>Kuroko no Basket</li>
-                  </ul>
-                </div>
-                <div className="bg-surface p-5">
-                  <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Films</p>
-                  <ul className="space-y-2 text-sm">
-                    <li>Hereditary</li>
-                    <li>Midsommar</li>
-                  </ul>
-                </div>
-                <div className="bg-surface p-5">
-                  <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Books</p>
-                  <ul className="space-y-2 text-sm">
-                    <li>The Prey of Shadows</li>
-                    <li>Inferno</li>
-                    <li>Doom</li>
-                  </ul>
-                </div>
+              <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+                {books.map((book) => (
+                  <figure key={book.title} className="group">
+                    <div className="relative aspect-[2/3] overflow-hidden rounded-md border border-border bg-muted shadow-[0_14px_30px_-18px_rgba(27,26,24,0.65)] transition-transform duration-300 group-hover:-translate-y-1">
+                      <Image
+                        src={book.cover}
+                        alt={`${book.title} by ${book.author}`}
+                        fill
+                        sizes="(max-width: 640px) 45vw, 200px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-3">
+                      <p className="font-serif text-lg leading-tight">{book.title}</p>
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{book.author}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="mt-8 border-t border-border pt-5">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  Films I return to: Hereditary, Midsommar
+                </p>
               </div>
             </div>
           </div>
