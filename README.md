@@ -12,7 +12,7 @@ The page is built with Next.js 16, React 19 and Tailwind CSS 4. It uses an edito
 - Agentic development: Lou, Jarvis and AI Slaves, with figures from the repositories
 - Daily workflow: the ticket to pull request loop used with AI coding agents
 - Experience, toolkit, recognition and education
-- Beyond the terminal and contact, with an Orange Money transfer dialog where the visitor chooses the amount
+- Beyond the terminal and contact, with a Buy me a coffee support section that builds an Orange Money USSD code for any amount
 
 ## Run locally
 

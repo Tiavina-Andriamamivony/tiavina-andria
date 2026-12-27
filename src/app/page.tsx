@@ -22,7 +22,7 @@ import {
   Globe,
   StarSmiley,
 } from "@/components/ui/deco-icons";
-import { OrangeMoneyTransfer } from "@/components/ui/orange-money-transfer";
+import { BuyMeCoffee, CoffeeTip } from "@/components/ui/buy-me-coffee";
 
 type Project = {
   title: string;
@@ -1069,22 +1069,29 @@ export default function Home() {
                 <Mail className="h-4 w-4" />
                 tiavina.andriamamivony.pro@gmail.com
               </a>
+              <div className="mt-4 flex lg:justify-end">
+                <BuyMeCoffee
+                  href="#support"
+                  tone="light"
+                  actionLabel="Buy me a coffee"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="mt-14 grid items-center gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-7 lg:grid-cols-[1fr_auto]">
-            <div>
-              <p className="mono-label mb-3">Orange Money</p>
-              <div className="flex flex-wrap items-baseline gap-3">
-                <h3 className="font-serif text-3xl leading-tight">Send a transfer</h3>
-                <span className="script -rotate-2 text-2xl text-background/80">any amount</span>
-              </div>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Choose any amount in Ariary. The page builds the USSD code with my number, +261 32 64 197 54, and your amount, so you confirm the transfer on your phone.
+          <section id="support" className="mt-12 scroll-mt-24">
+            <div className="max-w-md rounded-[18px] border border-[#cdd2d6] bg-[#ebedef] p-5 text-[#1b1a18] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.55)]">
+              <h3 className="font-serif text-2xl font-medium leading-tight">
+                Good work grows through people.
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#5a5852]">
+                Share useful feedback, or tell someone who would find this work
+                helpful. If you feel like leaving a tip, pick any amount in
+                Ariary below and the Orange Money code is built for you.
               </p>
+              <CoffeeTip />
             </div>
-            <OrangeMoneyTransfer />
-          </div>
+          </section>
 
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             <span className="flex items-center gap-1.5">
