@@ -22,6 +22,7 @@ import {
   Globe,
   StarSmiley,
 } from "@/components/ui/deco-icons";
+import { OrangeMoneyTransfer } from "@/components/ui/orange-money-transfer";
 
 type Project = {
   title: string;
@@ -1069,6 +1070,20 @@ export default function Home() {
                 tiavina.andriamamivony.pro@gmail.com
               </a>
             </div>
+          </div>
+
+          <div className="mt-14 grid items-center gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-7 lg:grid-cols-[1fr_auto]">
+            <div>
+              <p className="mono-label mb-3">Orange Money</p>
+              <div className="flex flex-wrap items-baseline gap-3">
+                <h3 className="font-serif text-3xl leading-tight">Send a transfer</h3>
+                <span className="script -rotate-2 text-2xl text-background/80">any amount</span>
+              </div>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Choose any amount in Ariary. The page builds the USSD code with my number, +261 32 64 197 54, and your amount, so you confirm the transfer on your phone.
+              </p>
+            </div>
+            <OrangeMoneyTransfer />
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
