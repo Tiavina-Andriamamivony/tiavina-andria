@@ -22,7 +22,7 @@ import {
   Globe,
   StarSmiley,
 } from "@/components/ui/deco-icons";
-import { BuyMeCoffee, CoffeeTip } from "@/components/ui/buy-me-coffee";
+import { BuyMeCoffee } from "@/components/ui/buy-me-coffee";
 
 type Project = {
   title: string;
@@ -114,6 +114,7 @@ const projects: Project[] = [
     year: "2026",
     subtitle: "Internal AI platform / Yuta Corp",
     image: "/projects/ai-slaves.png",
+    link: "https://ai-slaves.vercel.app/",
     github: "https://github.com/yuta-corp/ai-slaves",
   },
   {
@@ -339,7 +340,14 @@ const navLinks = [
   { label: "Résumé", href: "/tiavina_resume.pdf" },
 ];
 
-const agenticProducts = [
+const agenticProducts: {
+  name: string;
+  tag: string;
+  body: string;
+  metric: string;
+  href: string;
+  link?: string;
+}[] = [
   {
     name: "Lou",
     tag: "Open source orchestrator",
@@ -359,6 +367,7 @@ const agenticProducts = [
     tag: "Internal agent platform",
     body: "A supervisor coordinates specialist agents over one shared company context. PostgreSQL with Prisma stores runs and messages, and NVIDIA NIM serves the model layer.",
     metric: "Active internal build",
+    link: "https://ai-slaves.vercel.app/",
     href: "https://github.com/yuta-corp/ai-slaves",
   },
 ];
@@ -772,15 +781,28 @@ export default function Home() {
                 <h3 className="mt-3 font-serif text-3xl">{product.name}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{product.body}</p>
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-widest">{product.metric}</p>
-                <a
-                  href={product.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current"
-                >
-                  <GithubIcon className="h-3.5 w-3.5" />
-                  Repository
-                </a>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  {product.link && (
+                    <a
+                      href={product.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      Live site
+                    </a>
+                  )}
+                  <a
+                    href={product.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current"
+                  >
+                    <GithubIcon className="h-3.5 w-3.5" />
+                    Repository
+                  </a>
+                </div>
               </article>
             ))}
           </div>
@@ -1069,29 +1091,30 @@ export default function Home() {
                 <Mail className="h-4 w-4" />
                 tiavina.andriamamivony.pro@gmail.com
               </a>
-              <div className="mt-4 flex lg:justify-end">
-                <BuyMeCoffee
-                  href="#support"
-                  tone="light"
-                  actionLabel="Buy me a coffee"
-                />
-              </div>
             </div>
           </div>
 
-          <section id="support" className="mt-12 scroll-mt-24">
-            <div className="max-w-md rounded-[18px] border border-[#cdd2d6] bg-[#ebedef] p-5 text-[#1b1a18] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.55)]">
-              <h3 className="font-serif text-2xl font-medium leading-tight">
+          <div className="mt-14 flex flex-col items-center gap-6">
+            <BuyMeCoffee
+              href="#support"
+              tone="light"
+              actionLabel="Ways to support"
+            />
+            <section
+              id="support"
+              tabIndex={-1}
+              className="w-full max-w-[420px] scroll-mt-24 rounded-[18px] bg-[#ebedef] p-5 text-[#1b1a18]"
+            >
+              <strong className="font-serif text-xl font-medium">
                 Good work grows through people.
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#5a5852]">
-                Share useful feedback, or tell someone who would find this work
-                helpful. If you feel like leaving a tip, pick any amount in
-                Ariary below and the Orange Money code is built for you.
+              </strong>
+              <p className="mt-2 mb-0 text-sm leading-normal text-[#5a5852]">
+                Share useful feedback, contribute an improvement, or tell
+                someone who would find my work helpful. This page opens support
+                information; it does not take a payment.
               </p>
-              <CoffeeTip />
-            </div>
-          </section>
+            </section>
+          </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             <span className="flex items-center gap-1.5">
